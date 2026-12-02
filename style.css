@@ -498,12 +498,11 @@ nav a:active,
     position: static;
   }
 
-  /* Full phone width. The side column is inset, so pull the photo out to the screen edges. */
+  /* 80% of the phone width, centered. Height follows, so both sides shrink by 20%. */
   .home-side .headshot {
-    width: 100vw;
+    width: 80vw;
     max-width: none;
-    margin-left: calc(50% - 50vw);
-    border-radius: 0;
+    margin-left: calc(50% - 40vw);
   }
 }
 
