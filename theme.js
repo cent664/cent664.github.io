@@ -78,6 +78,10 @@
   var imageCache = Object.create(null);
   var allPreloadStarted = false;
   var toastTimer = null;
+  var trayHideTimer = null;
+  var trayBound = false;
+  var TRAY_MS = 1100;
+  var trayAnimateOpen = false;
 
   /* === Theme helpers ================================================== */
 
@@ -173,6 +177,7 @@
       document.body.insertBefore(stage, document.body.firstChild);
     }
 
+    ensureTrayShell();
     var controls = document.querySelector('.wallpaper-controls');
     if (controls && !controls.dataset.bound) {
       controls.dataset.bound = '1';
@@ -185,6 +190,52 @@
         else if (action === 'pause') toggleWallpaperPause();
       });
     }
+    bindWallpaperTray();
+  }
+
+  /** Wrap the controls so the window stays put while the tray slides. */
+  function ensureTrayShell() {
+    var controls = document.querySelector('.wallpaper-controls');
+    if (!controls) return null;
+    var parent = controls.parentElement;
+    if (parent && parent.classList.contains('wallpaper-tray')) return parent;
+    var tray = document.createElement('div');
+    tray.className = 'wallpaper-tray';
+    tray.hidden = controls.hidden;
+    controls.hidden = false;
+    controls.parentNode.insertBefore(tray, controls);
+    tray.appendChild(controls);
+    return tray;
+  }
+
+  /** Park the tray on the header's right edge, tucked underneath it. */
+  function placeWallpaperTray() {
+    var controls = document.querySelector('.wallpaper-controls');
+    var header = document.querySelector('header');
+    var tray = ensureTrayShell();
+    if (!tray || !controls || !header || tray.hidden) return;
+
+    var tuck = parseFloat(getComputedStyle(tray).getPropertyValue('--tray-tuck'));
+    if (!tuck) tuck = 32;
+    var headerRect = header.getBoundingClientRect();
+    var insetY = headerRect.height * 0.2;
+    tray.style.top = (headerRect.top + insetY) + 'px';
+    tray.style.height = (headerRect.height - insetY * 2) + 'px';
+    tray.style.width = 'auto';
+    var width = controls.offsetWidth;
+    if (width < 80) width = tuck + 96;
+    tray.style.width = width + 'px';
+    tray.style.left = (headerRect.right - tuck) + 'px';
+    /* Clip flush with the header so the sliding tip never paints across the theme button. */
+    tray.style.clipPath = 'inset(0 0 0 ' + Math.max(0, tuck - 1) + 'px)';
+  }
+
+  function bindWallpaperTray() {
+    if (trayBound) return;
+    trayBound = true;
+    window.addEventListener('resize', placeWallpaperTray);
+    var scroller = document.querySelector('.site-scroll');
+    if (scroller) scroller.addEventListener('scroll', placeWallpaperTray, { passive: true });
   }
 
   /** Swap pause/play icon and aria-label to match current state. */
@@ -198,12 +249,66 @@
     );
   }
 
-  /** Show/hide controls and activate the stage only in wallpaper mode. */
-  function setWallpaperControlsVisible(visible) {
+  /** Slide the control tray out from under the header, and back in otherwise.
+   *  animate=false leaves it already open, so page changes do not replay the slide. */
+  function setWallpaperControlsVisible(visible, animate) {
     var controls = document.querySelector('.wallpaper-controls');
     var stage = document.querySelector('.wallpaper-stage');
-    if (controls) controls.hidden = !visible;
+    var tray = ensureTrayShell();
     if (stage) stage.classList.toggle('is-active', !!visible);
+    if (!controls || !tray) return;
+
+    var buttons = controls.querySelectorAll('button');
+    var i;
+    if (trayHideTimer) {
+      clearTimeout(trayHideTimer);
+      trayHideTimer = null;
+    }
+
+    function setButtons(enabled) {
+      for (i = 0; i < buttons.length; i += 1) buttons[i].tabIndex = enabled ? 0 : -1;
+    }
+
+    if (visible) {
+      if (!animate && tray.classList.contains('is-open') && !tray.hidden) {
+        placeWallpaperTray();
+        controls.setAttribute('aria-hidden', 'false');
+        setButtons(true);
+        return;
+      }
+
+      tray.hidden = false;
+      controls.hidden = false;
+      controls.setAttribute('aria-hidden', 'false');
+      setButtons(true);
+
+      if (!animate) {
+        controls.style.transition = 'none';
+        tray.classList.add('is-open');
+        placeWallpaperTray();
+        void tray.offsetWidth;
+        controls.style.transition = '';
+        return;
+      }
+
+      tray.classList.remove('is-open');
+      placeWallpaperTray();
+      void tray.offsetWidth;
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          placeWallpaperTray();
+          tray.classList.add('is-open');
+        });
+      });
+      return;
+    }
+
+    tray.classList.remove('is-open');
+    controls.setAttribute('aria-hidden', 'true');
+    setButtons(false);
+    trayHideTimer = window.setTimeout(function () {
+      if (!tray.classList.contains('is-open')) tray.hidden = true;
+    }, TRAY_MS);
   }
 
   /* === Image loading / preload ======================================== */
@@ -420,7 +525,9 @@
   /** Enter wallpaper mode: restore saved image (or pick random) and start timer. */
   function startWallpaperCycle() {
     ensureWallpaperUi();
-    setWallpaperControlsVisible(true);
+    var animate = trayAnimateOpen;
+    trayAnimateOpen = false;
+    setWallpaperControlsVisible(true, animate);
     wallpaperPaused = readPaused();
     updatePauseButton();
 
@@ -498,6 +605,7 @@
 
   function toggleTheme() {
     enableTransitions();
+    trayAnimateOpen = true;
     var next = nextTheme(document.documentElement.getAttribute('data-theme'));
     try {
       localStorage.setItem(STORAGE_KEY, next);
@@ -638,7 +746,7 @@
     initNav();
     initEmailCopy();
     if (document.documentElement.getAttribute('data-theme') === 'wallpaper') {
-      setWallpaperControlsVisible(true);
+      setWallpaperControlsVisible(true, false);
       updatePauseButton();
     }
   }

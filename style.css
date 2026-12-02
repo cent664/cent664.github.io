@@ -7,15 +7,15 @@
 /* Default (dark) palette; light/wallpaper override the same variables. */
 
 :root {
-  --bg: #0b0f14;
-  --fg: #e6eef8;
-  --muted: #a8b3c7;
-  --card: #121922;
-  --accent: #84aef0;
-  --accent-2: #8be9c4;
-  --border: #1e2835;
-  --card-lead: #f8fafc;
-  --shadow: rgba(0, 0, 0, 0.35);
+  --bg: #110e0c;
+  --fg: #f4efe9;
+  --muted: #b5a89c;
+  --card: #1c1714;
+  --accent: #f0b07a;
+  --accent-2: #e08a4f;
+  --border: #322820;
+  --card-lead: #faf6f1;
+  --shadow: rgba(20, 8, 0, 0.4);
   --icon-filter: invert(1);
   --max: 1100px;
   --content-width: 720px;
@@ -23,15 +23,15 @@
 }
 
 html[data-theme="light"] {
-  --bg: #f4f6f9;
-  --fg: #15202b;
-  --muted: #5b6b7c;
+  --bg: #f7f3ee;
+  --fg: #1e1612;
+  --muted: #6f6258;
   --card: #ffffff;
-  --accent: #3b6fbf;
-  --accent-2: #2a9d78;
-  --border: #d5dde8;
-  --card-lead: #15202b;
-  --shadow: rgba(15, 30, 50, 0.12);
+  --accent: #c56a1e;
+  --accent-2: #a85518;
+  --border: #e6d9cc;
+  --card-lead: #1e1612;
+  --shadow: rgba(40, 20, 8, 0.12);
   --icon-filter: none;
   color-scheme: light;
 }
@@ -39,16 +39,16 @@ html[data-theme="light"] {
 /* Transparent page bg so the fixed wallpaper stage shows through. */
 html[data-theme="wallpaper"] {
   --bg: transparent;
-  --fg: #f2f6fb;
-  --muted: #c9d4e4;
-  --card: rgba(12, 18, 26, 0.82);
-  --accent: #9ec2f5;
-  --accent-2: #8be9c4;
-  --border: rgba(255, 255, 255, 0.18);
-  --card-lead: #f8fafc;
-  --shadow: rgba(0, 0, 0, 0.45);
+  --fg: #f6f0e8;
+  --muted: #d2c4b4;
+  --card: rgba(24, 18, 14, 0.82);
+  --accent: #f2b27a;
+  --accent-2: #e08a4f;
+  --border: rgba(255, 236, 214, 0.18);
+  --card-lead: #faf6f1;
+  --shadow: rgba(20, 8, 0, 0.45);
   --icon-filter: invert(1);
-  --chrome: rgba(8, 12, 18, 0.72);
+  --chrome: rgba(20, 14, 10, 0.72);
   color-scheme: dark;
 }
 
@@ -75,7 +75,7 @@ html, body {
 }
 
 html[data-theme="wallpaper"] body {
-  background-color: #0b0f14;
+  background-color: #110e0c;
 }
 
 /* === Wallpaper stage ===================================================== */
@@ -111,7 +111,7 @@ html[data-theme="wallpaper"] body {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: #0b0f14; /* visible until image paints — keep dark, not empty */
+  background-color: #110e0c; /* visible until image paints — keep dark, not empty */
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -130,7 +130,7 @@ html[data-theme="wallpaper"] body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(8, 12, 18, 0.42);
+  background: rgba(16, 10, 6, 0.42);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,7 +213,7 @@ header {
 html[data-theme="wallpaper"] header,
 html[data-theme="wallpaper"] footer {
   position: relative;
-  z-index: 5;
+  z-index: 40;
   background: var(--chrome);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -221,24 +221,44 @@ html[data-theme="wallpaper"] footer {
   box-shadow: 0 8px 24px var(--shadow);
 }
 
+.header-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
 .header-right {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-left: auto;
 }
 
-.header-name {
-  font-weight: 800;
-  letter-spacing: 0.2px;
-  font-size: 22px;
-  color: var(--fg);
-  text-decoration: none;
-  padding-left: 0.6em;
+.header-logo {
+  display: flex;
+  flex-shrink: 0;
+  padding-left: 0.35em;
+  line-height: 0;
 }
 
-.header-name:hover {
+.header-logo img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 10px;
+  display: block;
+  border: 1px solid var(--border);
+}
+
+.header-logo:hover {
   text-decoration: none;
-  color: var(--accent);
+  opacity: 0.88;
+}
+
+nav {
+  display: flex;
+  align-items: center;
 }
 
 .theme-toggle {
@@ -318,11 +338,15 @@ html[data-theme="wallpaper"] .theme-toggle .icon-wallpaper {
 }
 
 nav a {
-  margin-left: 18px;
+  margin-left: 36px;
   font-weight: 600;
-  font-size: 17px;
+  font-size: 19px;
   color: var(--fg);
   text-decoration: none;
+}
+
+nav a:first-child {
+  margin-left: 18px;
 }
 
 nav a:hover {
@@ -332,6 +356,27 @@ nav a:hover {
 
 nav a[aria-current="page"] {
   color: var(--accent);
+}
+
+.header-logo,
+nav a,
+.theme-toggle,
+.nav-toggle {
+  transition: transform 0.08s ease, color 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+}
+
+html.theme-transitions .header-logo,
+html.theme-transitions body header nav a,
+html.theme-transitions .theme-toggle,
+html.theme-transitions .nav-toggle {
+  transition: transform 0.08s ease, color 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.header-logo:active,
+nav a:active,
+.theme-toggle:active,
+.nav-toggle:active {
+  transform: translateY(2px);
 }
 
 /* === Hero / news / cards / about ========================================= */
@@ -345,6 +390,113 @@ nav a[aria-current="page"] {
   background: var(--card);
   box-shadow: 0 0 6px var(--shadow);
   flex-shrink: 0;
+}
+
+/* Homepage: identity column on the left, Bio and News in the center. */
+.home-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  width: 100%;
+  padding: 32px 30px 40px;
+  flex: 1;
+}
+
+.home-side {
+  position: sticky;
+  top: 24px;
+  text-align: left;
+}
+
+.home-side .headshot {
+  width: 100%;
+  max-width: 234px;
+}
+
+.home-name {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 14px 0 8px;
+  text-align: left;
+}
+
+.home-role {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--fg);
+}
+
+.home-links {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.home-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-links img {
+  width: 18px;
+  height: 18px;
+  filter: var(--icon-filter);
+}
+
+.home-contact h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.home-contact p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--fg);
+}
+
+.home-fineprint {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.home-bio h2,
+.home-news .news-heading {
+  text-align: left;
+}
+
+.home-main .news-card {
+  width: 100%;
+  max-width: none;
+  margin: 1.7em 0 0;
+}
+
+.home-bio .about-heading {
+  font-size: 26px;
+}
+
+@media (max-width: 860px) {
+  .home-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .home-side {
+    position: static;
+  }
 }
 
 .hero--home {
@@ -624,46 +776,80 @@ footer {
   background: transparent;
 }
 
-/* Prev / pause / next — sits just above the footer in the page markup. */
-.wallpaper-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin: 8px auto 12px;
-  position: relative;
-  z-index: 5;
+/* Tray window sits on the header's right edge. The controls slide inside it.
+   --tray-tuck stays clipped under the header even when the tray is open. */
+.wallpaper-tray {
+  --tray-tuck: 48px;
+  position: fixed;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  box-sizing: border-box;
 }
 
-.wallpaper-controls[hidden] {
+.wallpaper-tray.is-open {
+  pointer-events: auto;
+}
+
+.wallpaper-tray[hidden] {
   display: none !important;
 }
 
-.wallpaper-controls:not([hidden]) {
-  margin-top: auto; /* push to bottom of flex column when visible */
+.wallpaper-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 2px;
+  box-sizing: border-box;
+  width: max-content;
+  height: 100%;
+  margin: 0;
+  padding: 0 8px 0 calc(var(--tray-tuck) + 6px);
+  border: 1px solid var(--border);
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+  background: var(--chrome, rgba(20, 14, 10, 0.92));
+  box-shadow: none;
+  color: var(--fg);
+  transform: translateX(calc(-100% + var(--tray-tuck)));
+  transition: transform 1.05s cubic-bezier(0.16, 0.84, 0.32, 1);
 }
 
-.wallpaper-controls:not([hidden]) + footer {
-  margin-top: 0;
+html.theme-transitions .wallpaper-controls {
+  transition: transform 1.05s cubic-bezier(0.16, 0.84, 0.32, 1);
+}
+
+.wallpaper-tray.is-open .wallpaper-controls {
+  transform: translateX(0);
 }
 
 .wallpaper-control-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--card);
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
   color: var(--fg);
   cursor: pointer;
 }
 
 .wallpaper-control-btn:hover {
-  border-color: var(--accent);
+  border: none;
+  background: transparent;
   color: var(--accent);
+}
+
+.wallpaper-control-btn:active {
+  transform: translateY(2px);
+}
+
+html.theme-transitions .wallpaper-control-btn {
+  transition: transform 0.08s ease, color 0.15s ease;
 }
 
 .wallpaper-control-btn svg {
@@ -684,10 +870,14 @@ footer {
   display: block;
 }
 
-html[data-theme="wallpaper"] .wallpaper-control-btn {
+html[data-theme="wallpaper"] .wallpaper-controls {
   background: var(--chrome);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper-controls {
+    transition: none;
+  }
 }
 
 .footer-links {
@@ -750,8 +940,8 @@ html[data-theme="wallpaper"] .wallpaper-control-btn {
   padding: 5px 10px;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(18, 25, 34, 0.62);
-  color: #e6eef8;
+  background: rgba(28, 20, 14, 0.72);
+  color: #f4efe9;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-size: 13px;
@@ -762,16 +952,16 @@ html[data-theme="wallpaper"] .wallpaper-control-btn {
 
 html[data-theme="light"] .footer-btn::after,
 html[data-theme="light"] .theme-toggle::after {
-  border-color: rgba(21, 32, 43, 0.12);
+  border-color: rgba(30, 22, 16, 0.12);
   background: rgba(255, 255, 255, 0.62);
-  color: #15202b;
+  color: #1e1612;
 }
 
 html[data-theme="wallpaper"] .footer-btn::after,
 html[data-theme="wallpaper"] .theme-toggle::after {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: rgba(8, 12, 18, 0.48);
-  color: #f2f6fb;
+  border-color: rgba(255, 236, 214, 0.18);
+  background: rgba(20, 14, 10, 0.48);
+  color: #f6f0e8;
 }
 
 .theme-toggle::after {
@@ -813,11 +1003,11 @@ html[data-theme="light"] .theme-toggle::before {
 }
 
 html[data-theme="wallpaper"] .footer-btn::before {
-  border-top-color: rgba(8, 12, 18, 0.48);
+  border-top-color: rgba(20, 14, 10, 0.48);
 }
 
 html[data-theme="wallpaper"] .theme-toggle::before {
-  border-bottom-color: rgba(8, 12, 18, 0.48);
+  border-bottom-color: rgba(20, 14, 10, 0.48);
 }
 
 .footer-btn:hover::before,
@@ -843,7 +1033,7 @@ html[data-theme="wallpaper"] .theme-toggle::before {
 .btn {
   display: inline-block;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #0a0e14;
+  color: #1a100c;
   font-weight: 700;
   font-size: 17px;
   padding: 10px 14px;
@@ -1005,6 +1195,10 @@ ul { padding-left: 20px; }
     margin-left: 0;
   }
 
+  .header-left {
+    position: static;
+  }
+
   nav {
     display: none;
     position: absolute;
@@ -1060,7 +1254,7 @@ ul { padding-left: 20px; }
 }
 
 .research-tile:hover {
-  border-color: rgba(132, 174, 240, 0.35);
+  border-color: rgba(240, 176, 122, 0.4);
 }
 
 .research-tile-thumb {
@@ -1209,7 +1403,7 @@ ul { padding-left: 20px; }
 }
 
 .project-showcase:hover {
-  border-color: rgba(132, 174, 240, 0.35);
+  border-color: rgba(240, 176, 122, 0.4);
   box-shadow: 0 8px 28px var(--shadow);
 }
 

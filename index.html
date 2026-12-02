@@ -6,7 +6,7 @@
   <title>Agnibh Dasgupta — AI Researcher</title>
   <meta name="description" content="AI researcher focusing on representation learning, robust watermarking, and LLM robustness." />
   <script>(function(){function preferred(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'||t==='wallpaper')return t;}catch(e){}return 'wallpaper';}function apply(theme){if(theme!=='light'&&theme!=='dark'&&theme!=='wallpaper')theme='dark';document.documentElement.setAttribute('data-theme',theme);var b=document.getElementById('theme-toggle');if(b)b.setAttribute('aria-label',theme==='light'?'Switch to wallpaper mode':theme==='wallpaper'?'Switch to dark mode':'Switch to light mode');}window.__applyTheme=apply;window.__toggleTheme=function(){document.documentElement.classList.add('theme-transitions');var cur=document.documentElement.getAttribute('data-theme');var next=cur==='dark'?'light':cur==='light'?'wallpaper':'dark';try{localStorage.setItem('theme',next);}catch(e){}apply(next);};apply(preferred());})();</script>
-  <link rel="stylesheet" href="style.css?v=20261113b">
+  <link rel="stylesheet" href="style.css?v=20261202k">
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
@@ -17,21 +17,24 @@
   <div class="site-scroll">
   <div class="wrap">
     <header>
-      <a class="header-name" href="index.html">Agnibh Dasgupta</a>
+      <div class="header-left">
+      <a class="header-logo" href="index.html" aria-label="Agnibh Dasgupta">
+        <img src="assets/ID.jpg" alt="Agnibh Dasgupta">
+      </a>
+              <nav id="primary-nav" aria-label="Primary">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="selected-research.html">Selected Research</a>
+          <a href="publications.html">Publications</a>
+          <a href="projects.html">Projects</a>
+          <a href="service.html">Service</a>
+        </nav>
+      </div>
       <div class="header-right">
         <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
           <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
           <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
-        <nav id="primary-nav" aria-label="Primary">
-          <a href="index.html" aria-current="page">Home</a>
-          <a href="about.html">About</a>
-          <a href="selected-research.html">Selected Research</a>
-          <a href="publications.html">Publications</a>
-          <a href="projects.html">Projects</a>
-          <a href="service.html">Service</a>
-          <a href="contact.html">Contact</a>
-        </nav>
+
         <button type="button" class="theme-toggle" id="theme-toggle" onclick="window.__toggleTheme&&window.__toggleTheme()" aria-label="Toggle color theme">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
@@ -40,50 +43,90 @@
       </div>
     </header>
 
-    <section class="hero hero--home">
-      <div class="hero-centered">
+    <section class="home-layout">
+      <aside class="home-side">
         <img class="headshot" src="assets/headshot_small.JPG" alt="Agnibh Dasgupta">
-        <h1 class="hero-name">Agnibh Dasgupta</h1>
-        <span class="tag">Representation Learning · Watermarking · Multimodality · Provenance</span>
-        <div class="hero-actions">
-          <a class="btn" href="selected-research.html">Research</a>
-          <a class="btn btn-outline" href="about.html">Learn More</a>
-          <a class="btn btn-outline" href="assets/Agnibh_Dasgupta_CV.pdf" target="_blank" rel="noopener">CV</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <p class="card-lead">Hi! I'm Agnibh. I'm an AI researcher. My work tackles how neural networks learn stable, robust representations, with a focus on watermarking and provenance.</p>
-        <figure class="card-figure">
-          <img src="assets/ID.PNG" alt="Invariant representation learning overview">
-        </figure>
-      </div>
-
-      <div class="card news-card">
-        <h2 class="news-heading">News</h2>
-        <p class="news-status">Open to research and industry ML opportunities for 2027.</p>
-        <ul class="news-list">
-          <li>
-            <span class="news-date">Sept 2026</span>
-            <span class="news-body"><a href="research/llmid.html">LLMID</a> accepted at NeurIPS 2026! Come say hi in Atlanta! :D</span>
-          </li>
-          <li>
-            <span class="news-date">Sept 2026</span>
-            <span class="news-body">Started a postdoctoral position at UNO in collaboration with University of Nebraska Medical Center!</span>
-          </li>
-          <li>
-            <span class="news-date">June 2026</span>
-            <span class="news-body">Attended <a href="research/tiacam.html">CVPR 2026</a> in Denver. Our paper was awarded the Compute Transparency Champion Award!</span>
-          </li>
-          <li>
-            <span class="news-date">May 2026</span>
-            <span class="news-body">Graduated with a Ph.D. in Computing and Information Science from the University of Nebraska Omaha! 🎓</span>
-          </li>
-          <li>
-            <span class="news-date">April 2026</span>
-            <span class="news-body"><a href="research/tiacam.html">TIACam</a> accepted at CVPR 2026! 🎉</span>
-          </li>
+        <h1 class="home-name">Agnibh Dasgupta</h1>
+        <p class="home-role">Postdoctoral Scholar<br>University of Nebraska Omaha, USA</p>
+        <ul class="home-links">
+          <li><a href="https://scholar.google.com/citations?user=LlBDprIAAAAJ&amp;hl=en" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/googlescholar.svg" alt="">Google Scholar</a></li>
+          <li><a href="https://github.com/cent664" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/github.svg" alt="">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/cent664/" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/linkedin.svg" alt="">LinkedIn</a></li>
         </ul>
+        <div class="home-contact">
+          <h2>Contact</h2>
+          <p>adg002 [at] gmail [dot] com</p>
+        </div>
+        <p class="home-fineprint">&copy; <span id="y"></span> Agnibh Dasgupta<br>Last updated: December 2nd, 2026</p>
+      </aside>
+
+      <div class="home-main">
+        <section class="home-bio">
+          <h2 class="about-heading">Bio</h2>
+          <div class="about-text">
+            <p>
+              Hello! I'm a postdoctoral scholar at the University of Nebraska Omaha. My research investigates how neural networks encode
+              semantic structure that remains stable under perturbation. I study how these
+              representations emerge, how they can be systematically learned or identified, and how
+              they can be operationalized for robustness-critical applications. In my current postdoctoral work,
+              I apply multimodal learning to medical data in collaboration with clinicians at
+              <a href="https://www.unmc.edu/mmi/">UNMC</a>, with an emphasis on explainability.
+            </p>
+            <p>
+              I obtained my PhD at the University of Nebraska Omaha in 2026 under the guidance of
+              <a href="https://sites.google.com/view/xin-zhong">Prof. Xin Zhong</a>. My work
+              focused on watermarking and model provenance as downstream applications and as
+              quantitative probes of representational stability. For example, I developed a
+              framework for semantically grounded invariant feature learning for zero-shot
+              watermarking, and I developed a geometric framework for analyzing semantic
+              invariance in LLM representations for model attribution.
+
+              I obtained my master's degree from Utah State University in 2020 under the supervision of
+              <a href="https://www.usu.edu/cs/people/NicholasFlann/">Prof. Nicholas Flann</a>,
+              and my Bachelor of Technology in 2018 from the West Bengal University of
+              Technology, India.
+            </p>
+            <p>
+              <strong>Research interests:</strong> I am interested in provenance and content authenticity for generative
+              AI: robust methods that protect ownership, privacy, and attribution. A longer-term
+              question I care about is whether invariant representations in vision and language
+              share common organizing principles, and whether a unified account of semantic
+              invariance is achievable. I also care about making the structure of learned representations
+              legible, with explainability as a connecting thread.
+            </p>
+            <p>
+              Outside of research, I like playing video games and badminton. I also occasionally draw
+              and make YouTube videos when I feel inspired.
+            </p>
+          </div>
+        </section>
+
+        <section class="card news-card home-news">
+          <h2 class="news-heading">News</h2>
+          <p class="news-status">Open to research and industry ML opportunities for 2027.</p>
+          <ul class="news-list">
+            <li>
+              <span class="news-date">Sept 2026</span>
+              <span class="news-body"><a href="research/llmid.html">LLMID</a> accepted at NeurIPS 2026! Come say hi in Atlanta! :D</span>
+            </li>
+            <li>
+              <span class="news-date">Sept 2026</span>
+              <span class="news-body">Started a postdoctoral position at UNO in collaboration with University of Nebraska Medical Center!</span>
+            </li>
+            <li>
+              <span class="news-date">June 2026</span>
+              <span class="news-body">Attended <a href="research/tiacam.html">CVPR 2026</a> in Denver. Our paper was awarded the Compute Transparency Champion Award!</span>
+            </li>
+            <li>
+              <span class="news-date">May 2026</span>
+              <span class="news-body">Graduated with a Ph.D. in Computing and Information Science from the University of Nebraska Omaha! 🎓</span>
+            </li>
+            <li>
+              <span class="news-date">April 2026</span>
+              <span class="news-body"><a href="research/tiacam.html">TIACam</a> accepted at CVPR 2026! 🎉</span>
+            </li>
+          </ul>
+        </section>
       </div>
     </section>
 
@@ -99,23 +142,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
     </div>
-    <footer>
-      <div class="footer-links">
-        <a class="footer-btn" href="https://github.com/cent664" target="_blank" rel="noopener" aria-label="GitHub">
-          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/github.svg" alt="">
-        </a>
-        <a class="footer-btn" href="https://www.linkedin.com/in/cent664/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/linkedin.svg" alt="">
-        </a>
-        <a class="footer-btn" href="https://scholar.google.com/citations?user=LlBDprIAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar">
-          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/googlescholar.svg" alt="">
-        </a>
-      </div>
-      <p class="footer-copy">&copy; <span id="y"></span> Agnibh Dasgupta &middot; Last updated: November 13th, 2026</p>
-    </footer>
   </div>
   </div>
-  <script src="theme.js?v=20260806a"></script>
+  <script src="theme.js?v=20261202k"></script>
   <script>document.getElementById('y').textContent = new Date().getFullYear()</script>
 </body>
 </html>
