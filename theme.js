@@ -236,6 +236,11 @@
     window.addEventListener('resize', placeWallpaperTray);
     var scroller = document.querySelector('.site-scroll');
     if (scroller) scroller.addEventListener('scroll', placeWallpaperTray, { passive: true });
+    var compactMq = window.matchMedia('(max-width: 860px), (hover: none) and (pointer: coarse)');
+    compactMq.addEventListener('change', function () {
+      if (document.documentElement.getAttribute('data-theme') !== 'wallpaper') return;
+      setWallpaperControlsVisible(true, false);
+    });
   }
 
   /** Swap pause/play icon and aria-label to match current state. */
@@ -249,13 +254,23 @@
     );
   }
 
+  /** Same breakpoint as the hamburger menu. The tray is desktop-only. */
+  function isCompactLayout() {
+    return window.matchMedia('(max-width: 860px), (hover: none) and (pointer: coarse)').matches;
+  }
+
   /** Slide the control tray out from under the header, and back in otherwise.
-   *  animate=false leaves it already open, so page changes do not replay the slide. */
+   *  animate=false leaves it already open, so page changes do not replay the slide.
+   *  On the compact layout the wallpaper stays, but the tray stays closed. */
   function setWallpaperControlsVisible(visible, animate) {
     var controls = document.querySelector('.wallpaper-controls');
     var stage = document.querySelector('.wallpaper-stage');
     var tray = ensureTrayShell();
     if (stage) stage.classList.toggle('is-active', !!visible);
+    if (visible && isCompactLayout()) {
+      visible = false;
+      animate = false;
+    }
     if (!controls || !tray) return;
 
     var buttons = controls.querySelectorAll('button');

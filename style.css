@@ -497,6 +497,14 @@ nav a:active,
   .home-side {
     position: static;
   }
+
+  /* Full phone width. The side column is inset, so pull the photo out to the screen edges. */
+  .home-side .headshot {
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    border-radius: 0;
+  }
 }
 
 .hero--home {
@@ -1219,10 +1227,15 @@ ul { padding-left: 20px; }
     display: flex;
   }
 
-  nav a {
+  nav a,
+  nav a:first-child {
     margin-left: 0;
     padding: 10px 14px;
     border-radius: 8px;
+  }
+
+  .wallpaper-tray {
+    display: none;
   }
 
   nav a:hover {
